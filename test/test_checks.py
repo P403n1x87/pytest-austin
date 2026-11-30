@@ -1,6 +1,7 @@
 import io
 from types import SimpleNamespace
 
+import pytest
 from austin.events import AustinFrame, AustinMetrics, AustinSample
 from austin.stats import FrameStats
 
@@ -9,6 +10,8 @@ from pytest_austin.markers import (
     Bytes,
     CheckOutcome,
     Microseconds,
+    _parse_memory,
+    _parse_time,
     total_memory,
     total_time,
 )
@@ -123,3 +126,24 @@ def test_dump_pprof_to_stream() -> None:
     austin.dump(stream)
 
     assert stream.getvalue()
+
+
+def test_check_outcome_str_with_bytes() -> None:
+    outcome = CheckOutcome(
+        mark=("fibonacci", "mod.py", 19),
+        actual=2 * 1024 * 1024,
+        expected=1024 * 1024,
+        units=Bytes,
+        result=False,
+    )
+    assert "fibonacci" in str(outcome)
+
+
+def test_parse_time_invalid() -> None:
+    with pytest.raises(ValueError):
+        _parse_time("not-a-time", Microseconds(0))
+
+
+def test_parse_memory_invalid() -> None:
+    with pytest.raises(ValueError):
+        _parse_memory("not-a-size", Bytes(0))
