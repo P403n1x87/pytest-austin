@@ -112,3 +112,14 @@ def test_dump_austin_to_stream() -> None:
     austin.dump(stream)
 
     assert stream.getvalue()
+
+
+def test_dump_pprof_to_stream() -> None:
+    austin = PyTestAustin()
+    austin.data = [_sample("fibonacci", "mod.py", 19, 1_000)]
+    austin.format = "pprof"
+
+    stream = io.BytesIO()
+    austin.dump(stream)
+
+    assert stream.getvalue()
