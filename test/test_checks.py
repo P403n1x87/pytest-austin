@@ -1,3 +1,4 @@
+import io
 from types import SimpleNamespace
 
 from austin.events import AustinFrame, AustinMetrics, AustinSample
@@ -100,3 +101,14 @@ def test_check_tests_fails_when_no_stats_found() -> None:
     assert austin.check_tests() > 0
     assert len(austin.report) > 0
     assert not austin.report[0][2]
+
+
+def test_dump_austin_to_stream() -> None:
+    austin = PyTestAustin()
+    austin.data = [_sample("fibonacci", "mod.py", 19, 1_000)]
+    austin.format = "austin"
+
+    stream = io.BytesIO()
+    austin.dump(stream)
+
+    assert stream.getvalue()

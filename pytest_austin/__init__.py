@@ -2,7 +2,18 @@ import io
 import os
 from datetime import timedelta as td
 from time import time
-from typing import Any, Callable, Dict, Iterable, List, Optional, TextIO, Tuple, Union
+from typing import (
+    Any,
+    BinaryIO,
+    Callable,
+    Dict,
+    Iterable,
+    List,
+    Optional,
+    TextIO,
+    Tuple,
+    Union,
+)
 
 from austin.events import AustinFrame, AustinMetadata, AustinSample
 from austin.format.mojo import MojoStreamWriter
@@ -76,7 +87,7 @@ class PyTestAustin(SimpleAustin):
         """Terminate callback."""
         self.global_stats = None
 
-    def dump(self, stream: Optional[TextIO] = None) -> None:
+    def dump(self, stream: Optional[Union[TextIO, BinaryIO]] = None) -> None:
         """Dump the collected statistics to the given IO stream.
 
         If no stream is given, the data is dumped into a file prefixed with
@@ -86,7 +97,9 @@ class PyTestAustin(SimpleAustin):
         if not self.data:
             return
 
-        def _dump(filename: str, stream: Optional[TextIO], dumper: Any) -> None:
+        def _dump(
+            filename: str, stream: Optional[Union[TextIO, BinaryIO]], dumper: Any
+        ) -> None:
             if stream is None:
                 with open(
                     filename, "wb" if filename.endswith(("pprof", "aprof")) else "w"
