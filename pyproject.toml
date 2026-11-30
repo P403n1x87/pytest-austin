@@ -24,15 +24,14 @@
 # either version 3 of the License, or (at your option) any later version.
 
 [project]
-name = "pytest-austin"
-description = "Austin plugin for pytest"
 authors = [
   {name = "Gabriele N. Tornetta", email = "phoenix1987@gmail.com"},
 ]
+description = "Austin plugin for pytest"
 license = "GPL-3.0-or-later"
+name = "pytest-austin"
 readme = "README.md"
 
-keywords = ["performance", "profiling", "testing", "development"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Framework :: Pytest",
@@ -42,29 +41,30 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
 ]
+keywords = ["performance", "profiling", "testing", "development"]
 
-requires-python = ">=3.11"
 dependencies = [
-  "austin-python>=2.0.0",
+  "austin-python~=2.7",
   "ansimarkup>=1.4.0,<2.0.0",
 ]
+requires-python = ">=3.11"
 
 dynamic = ["version"]
 
 [project.urls]
 homepage = "https://github.com/P403n1x87/pytest-austin"
-repository = "https://github.com/P403n1x87/pytest-austin"
 issues = "https://github.com/P403n1x87/pytest-austin/issues"
+repository = "https://github.com/P403n1x87/pytest-austin"
 
 [project.entry-points.pytest11]
 cool_plugin = "pytest_austin.plugin"
 
 [tool.hatch.envs.tests]
-template = "tests"
 dependencies = [
   "pytest>=5.4.2",
   "pytest-cov>=2.8.1",
 ]
+template = "tests"
 [tool.hatch.envs.tests.scripts]
 tests = "pytest --cov=pytest_austin --cov-report=term-missing --cov-report=xml {args}"
 
@@ -72,8 +72,6 @@ tests = "pytest --cov=pytest_austin --cov-report=term-missing --cov-report=xml {
 python = ["3.11", "3.12", "3.13", "3.14"]
 
 [tool.hatch.envs.checks]
-python = "3.14"
-template = "checks"
 dependencies = [
   "mypy>=1.11",
   "flake8>=7.1",
@@ -83,18 +81,20 @@ dependencies = [
   "flake8-docstrings>=1.7",
   "flake8-isort>=7.0",
 ]
+python = "3.14"
+template = "checks"
 
 [tool.hatch.envs.checks.scripts]
-typing = "mypy --show-error-codes --install-types --non-interactive {args} pytest_austin/ test/"
 linting = "flake8 {args} pytest_austin/ test/"
+typing = "mypy --show-error-codes --install-types --non-interactive {args} pytest_austin/ test/"
 
 [tool.hatch.envs.coverage]
-python = "3.14"
-template = "coverage"
 dependencies = [
   "coverage[toml]",
   "codecov",
 ]
+python = "3.14"
+template = "coverage"
 
 [tool.hatch.envs.coverage.scripts]
 cov = "coverage xml --fail-under=50"
@@ -125,5 +125,5 @@ profile = "black"
 ignore_missing_imports = true
 
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
+requires = ["hatchling", "hatch-vcs"]
